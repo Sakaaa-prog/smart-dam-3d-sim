@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Dam System — Simulasi 3D</title>
+  <link rel="stylesheet" href="style.css" />
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <canvas id="scene" aria-label="Model 3D bendungan akrilik"></canvas>
+
+  <header class="hud-title">
+    <h1>Smart Dam System</h1>
+  </header>
+
+  <div id="loading" class="loading">
+    <div class="spinner"></div>
+    <p id="loadingMsg">Memuat scene 3D…</p>
+  </div>
+
+  <!-- =================== KONTROL INTI =================== -->
+  <section class="dock" aria-label="Panel kontrol">
+    <div class="grp vol">
+      <div class="vol-head">
+        <span class="lbl">Volume Air Hulu</span>
+        <output id="volOut">0%</output>
+        <span class="sub" id="volSub">0.0 cm · 0.00 L</span>
+      </div>
+      <div class="vol-row">
+        <button class="step" data-step="-5" aria-label="Kurangi 5 persen">−5%</button>
+        <div class="vslider" id="vslider" role="slider" tabindex="0"
+             aria-label="Volume air hulu" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <div class="vs-track">
+            <div class="vs-fill" id="vsFill"></div>
+            <i class="vs-tick" style="left:0%"></i><i class="vs-tick" style="left:50%"></i>
+            <i class="vs-tick" style="left:75%"></i><i class="vs-tick" style="left:100%"></i>
+          </div>
+          <div class="vs-thumb" id="vsThumb"><span id="vsBubble">0%</span></div>
+          <div class="vs-snaps">
+            <button data-snap="0" style="left:0%">0</button>
+            <button data-snap="50" style="left:50%">50</button>
+            <button data-snap="75" style="left:75%">75</button>
+            <button data-snap="100" style="left:100%">100</button>
+          </div>
+        </div>
+        <button class="step" data-step="5" aria-label="Tambah 5 persen">+5%</button>
+      </div>
+    </div>
+
+    <div class="grp mode">
+      <span class="lbl">Mode Pintu</span>
+      <div class="seg" id="modeSeg" role="group" aria-label="Mode pintu">
+        <button data-mode="auto" class="on">Otomatis</button>
+        <button data-mode="manual">Manual</button>
+      </div>
+      <span class="st normal" id="status"><i></i><b>Normal</b></span>
+    </div>
+
+    <div class="grp gate">
+      <div class="gate-head">
+        <span class="lbl">Bukaan Pintu</span>
+        <output id="gateOut">0% · 0°</output>
+      </div>
+      <input type="range" id="gateSlider" min="0" max="100" step="1" value="0" aria-label="Bukaan pintu" />
+      <span class="sub" id="gateSub">Otomatis mengikuti sensor</span>
+    </div>
+
+    <button class="cam" id="camReset" title="Kembalikan sudut pandang awal">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4.5h4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Reset Kamera
+    </button>
+  </section>
+
+  <script>
+    // Peringatan bila modul tidak termuat (mis. dibuka via file:// atau CDN tidak terjangkau)
+    setTimeout(function () {
+      if (!window.__damReady) {
+        var m = document.getElementById('loadingMsg');
+        if (m) m.innerHTML = 'Scene 3D belum termuat.<br>Jalankan lewat HTTP server lokal:<br><code>python3 -m http.server 8080</code><br>lalu buka <code>http://localhost:8080</code> (butuh internet untuk CDN Three.js).';
+      }
+    }, 8000);
+  </script>
+  <script type="module" src="script.js"></script>
+</body>
+</html>

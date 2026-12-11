@@ -9,6 +9,8 @@ Model ini meniru prototipe fisik berskala meja (alas ±50 × 20 cm) yang terdiri
 - **Pintu air geser**: digerakkan servo lewat batang penghubung.
 - **Hilir**: saluran terbuka dangkal (dinding 5 cm) yang menerima aliran dari pintu.
 
+🔗 **Demo online:** <https://sakaaa-prog.github.io/smart-dam-3d-sim/>
+
 Aliran air dihitung dengan pendekatan fisika sederhana (luas muka air, debit lewat bukaan pintu, pelimpah, dan aliran keluar di ujung hilir), lalu divisualisasikan secara real-time.
 
 ![Referensi prototipe](docs/referensi-dam.jpeg)
@@ -17,6 +19,7 @@ Aliran air dihitung dengan pendekatan fisika sederhana (luas muka air, debit lew
 
 ```
 .
+├── LICENSE               # Lisensi MIT
 ├── index.html            # Halaman utama + panel kontrol (HUD)
 ├── style.css             # Tampilan HUD dan panel
 ├── script.js             # Scene 3D, fisika air, dan logika kontroler
@@ -66,3 +69,7 @@ Kontroler membaca sensor setiap 0,1 detik dan membuka pintu secara bertahap berd
 
 - [Three.js](https://threejs.org/) r170 (`OrbitControls`, `RoomEnvironment`, `RoundedBoxGeometry`)
 - HTML, CSS, dan JavaScript murni, tanpa build step
+
+## Lisensi
+
+Dirilis di bawah [Lisensi MIT](LICENSE). Bebas dipakai, diubah, dan dibagikan selama pemberitahuan hak cipta tetap disertakan.
